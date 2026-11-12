@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías · Minimarket Escobar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/components.css">
+  <style>
+    .card-categoria-full {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: all var(--transition-fast);
+    }
+    .card-categoria-full:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary);
+    }
+    .card-categoria-full img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-categoria-full-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-cat-popular {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+    .card-cat-popular:hover {
+      border-color: var(--color-primary);
+      background-color: #F8FAF8;
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span></div></div>
+  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?"><button class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none"><i class="fa-regular fa-user me-2"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none"><div class="position-relative"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
+  <nav class="navbar-main"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link">Recetas</a></li><li><a href="mis-listas.html" class="nav-link">Mis listas</a></li><li><a href="categorias.html" class="nav-link active"><i class="fa-solid fa-grid-2 me-1"></i> Categorías <i class="fa-solid fa-chevron-down ms-1" style="font-size:10px;"></i></a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1"></i> Ofertas</a></li></ul></div></nav>
+
+  <main class="py-4">
+    <div class="container-main">
+      <h1 class="page-title mb-1">Explora nuestras categorías</h1>
+      <p class="text-muted mb-4">Encuentra tus productos favoritos y todo lo que necesitas para tu día a día, en un solo lugar.</p>
+
+      <!-- Barra de búsqueda rápida -->
+      <div class="row g-3 align-items-center mb-4">
+        <div class="col-md-7">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+            <input type="text" class="form-control form-control-lg" placeholder="¿Qué estás buscando?">
+            <button class="btn btn-primary-custom px-4">Buscar</button>
+          </div>
+        </div>
+        <div class="col-md-5 text-md-end">
+          <a href="catalogo.html" class="btn btn-primary-custom"><i class="fa-solid fa-list me-2"></i> Explorar Catálogo Completo</a>
+        </div>
+      </div>
+
+      <!-- GRID DE 8 CATEGORÍAS -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Todas las categorías</h2>
+        <span class="text-muted" style="font-size:13px;">8 categorías para ti</span>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <!-- 1 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&h=250&fit=crop" alt="Frutas y verduras">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Frutas y verduras</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Frescura para cada día</p>
+              <a href="catalogo.html?cat=frutas" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&h=250&fit=crop" alt="Lácteos y huevos">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Lácteos y huevos</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Lo mejor para tu desayuno</p>
+              <a href="catalogo.html?cat=lacteos" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&h=250&fit=crop" alt="Carnes y pescados">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Carnes y pescados</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Calidad para tus comidas</p>
+              <a href="catalogo.html?cat=carnes" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400&h=250&fit=crop" alt="Bebidas">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Bebidas</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Refresca tus momentos</p>
+              <a href="catalogo.html?cat=bebidas" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&h=250&fit=crop" alt="Abarrotes">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Abarrotes</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Esenciales de tu despensa</p>
+              <a href="catalogo.html?cat=abarrotes" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 6 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=250&fit=crop" alt="Panadería">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Panadería</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Recién hecho, como te gusta</p>
+              <a href="catalogo.html?cat=panaderia" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 7 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&h=250&fit=crop" alt="Snacks y dulces">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Snacks y dulces</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Un antojo para disfrutar</p>
+              <a href="catalogo.html?cat=snacks" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- 8 -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-categoria-full">
+            <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&h=250&fit=crop" alt="Limpieza y cuidado del hogar">
+            <div class="card-categoria-full-body">
+              <h3 class="h5 fw-bold mb-1">Limpieza y hogar</h3>
+              <p class="text-muted mb-3" style="font-size:13px;">Todo para un hogar cuidado</p>
+              <a href="catalogo.html?cat=limpieza" class="btn btn-primary-custom mt-auto w-100">Explorar categoría <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORÍAS POPULARES -->
+      <h2 class="h5 fw-bold mb-2">Categorías populares</h2>
+      <p class="text-muted mb-3" style="font-size:14px;">Las favoritas para tus compras de todos los días.</p>
+
+      <div class="row g-3 mb-5">
+        <div class="col-md-3">
+          <a href="catalogo.html?cat=frutas" class="card-cat-popular text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-carrot text-success fs-4"></i>
+              <div><strong>Frutas y verduras</strong><small class="text-muted d-block">Frescos de temporada</small></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted"></i>
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="catalogo.html?cat=lacteos" class="card-cat-popular text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-bottle-water text-primary fs-4"></i>
+              <div><strong>Lácteos y huevos</strong><small class="text-muted d-block">Infaltables en tu mesa</small></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted"></i>
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="catalogo.html?cat=abarrotes" class="card-cat-popular text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-basket-shopping text-warning fs-4"></i>
+              <div><strong>Abarrotes</strong><small class="text-muted d-block">Tu despensa completa</small></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted"></i>
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="catalogo.html?cat=panaderia" class="card-cat-popular text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-bread-slice text-danger fs-4"></i>
+              <div><strong>Panadería</strong><small class="text-muted d-block">Para empezar el día</small></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

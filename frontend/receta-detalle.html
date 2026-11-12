@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lomo Saltado · Detalle de Receta · Minimarket Escobar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/components.css">
+  <style>
+    .receta-hero-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius-2xl);
+    }
+    .secreto-card {
+      background-color: #F0F7F2;
+      border: 1px solid #D1EAD9;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .paso-preparacion {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      height: 100%;
+    }
+    .paso-numero {
+      font-size: 20px;
+      font-weight: var(--weight-bold);
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span></div></div>
+  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?"><button class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none"><i class="fa-regular fa-user me-2"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none"><div class="position-relative"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
+  <nav class="navbar-main"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link active">Recetas</a></li><li><a href="mis-listas.html" class="nav-link">Mis listas</a></li><li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1"></i> Categorías</a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1"></i> Ofertas</a></li></ul><nav aria-label="breadcrumb" class="d-none d-md-block"><ol class="breadcrumb mb-0" style="font-size:13px;"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="recetas.html">Recetas</a></li><li class="breadcrumb-item active">Lomo Saltado</li></ol></nav></div></nav>
+
+  <main class="py-4">
+    <div class="container-main">
+      <!-- CABECERA DE RECETA -->
+      <div class="row g-4 align-items-center mb-5">
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=500&fit=crop" alt="Lomo Saltado" class="receta-hero-img shadow-sm">
+        </div>
+        <div class="col-lg-6">
+          <span class="text-uppercase fw-bold text-success" style="font-size:12px; letter-spacing:1px;">RECETAS PARA COMPARTIR</span>
+          <h1 class="page-title mt-1 mb-3">Lomo Saltado</h1>
+          <p class="text-muted" style="font-size:16px;">
+            Un clásico peruano con carne jugosa, papas doradas y todo el sabor de casa. Prepáralo con ingredientes frescos y disfruta un almuerzo en familia.
+          </p>
+          <div class="d-flex gap-4 text-muted mb-3" style="font-size:14px;">
+            <span><i class="fa-regular fa-clock me-1 text-success"></i> <strong>35 min</strong></span>
+            <span><i class="fa-solid fa-users me-1 text-success"></i> <strong>4 porciones</strong></span>
+          </div>
+
+          <div class="secreto-card">
+            <h4 class="fw-bold mb-1 text-success" style="font-size:14px;"><i class="fa-solid fa-lightbulb me-1"></i> El secreto está en el salteado</h4>
+            <p class="mb-0 text-muted" style="font-size:13px;">Usa la sartén bien caliente y saltea la carne en tandas para mantenerla jugosa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INGREDIENTES Y COMPRA -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-8">
+          <div class="bg-white border rounded-4 p-4 shadow-sm">
+            <h2 class="h4 fw-bold mb-1">Ingredientes</h2>
+            <p class="text-muted" style="font-size:13px;">Para 4 porciones · cantidades de compra sugeridas</p>
+
+            <div class="table-responsive">
+              <table class="table align-middle" aria-label="Ingredientes de Lomo Saltado">
+                <thead class="table-light" style="font-size:11px; letter-spacing:0.5px;">
+                  <tr>
+                    <th>PRODUCTO</th>
+                    <th>CANTIDAD</th>
+                    <th>DISPONIBILIDAD</th>
+                    <th class="text-end">PRECIO EST.</th>
+                  </tr>
+                </thead>
+                <tbody style="font-size:14px;">
+                  <tr><td><strong>Carne de res para lomo</strong></td><td class="text-muted">600 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 22.00</td></tr>
+                  <tr><td><strong>Papa amarilla</strong></td><td class="text-muted">1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.00</td></tr>
+                  <tr><td><strong>Cebolla roja</strong></td><td class="text-muted">400 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 2.40</td></tr>
+                  <tr><td><strong>Tomate italiano</strong></td><td class="text-muted">300 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.77</td></tr>
+                  <tr><td><strong>Arroz extra</strong></td><td class="text-muted">Bolsa · 1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.50</td></tr>
+                  <tr><td><strong>Aceite vegetal</strong></td><td class="text-muted">Botella · 500 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 6.50</td></tr>
+                  <tr><td><strong>Sillao</strong></td><td class="text-muted">Frasco · 150 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 3.50</td></tr>
+                  <tr><td><strong>Vinagre tinto</strong></td><td class="text-muted">Frasco · 100 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.90</td></tr>
+                  <tr><td><strong>Ajo</strong></td><td class="text-muted">100 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <small class="text-muted"><i class="fa-solid fa-info-circle me-1"></i> De tu despensa: sal, pimienta y culantro al gusto.</small>
+          </div>
+        </div>
+
+        <!-- Columna resumen compra receta -->
+        <div class="col-lg-4">
+          <div class="resumen-card sticky-top" style="top:20px;">
+            <h3 class="fw-bold mb-1">Todo para tu receta</h3>
+            <p class="text-muted mb-3" style="font-size:13px;">9 ingredientes · 4 porciones</p>
+            <div class="mb-3">
+              <span class="text-muted d-block" style="font-size:13px;">Total estimado</span>
+              <span class="resumen-total-precio">S/ 47.57</span>
+            </div>
+            <p class="text-muted mb-4" style="font-size:12px;">Precios incluyen IGV. El envío se calcula en el carrito. El importe puede variar según el peso final.</p>
+            <button class="btn btn-primary-custom w-100 btn-lg" onclick="comprarIngredientesReceta()">
+              Comprar ingredientes <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+            <small class="text-muted d-block mt-2 text-center" style="font-size:12px;">Revisa los productos y cantidades en el carrito antes de continuar.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASÍ DE FÁCIL SE PREPARA -->
+      <div class="bg-light p-4 rounded-4 mb-5 border">
+        <h2 class="h4 fw-bold mb-4">Así de fácil se prepara</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="paso-preparacion">
+              <div class="paso-numero">01</div>
+              <h3 class="h5 fw-bold">Prepara los ingredientes</h3>
+              <p class="text-muted mb-0" style="font-size:14px;">Corta la carne en tiras, la cebolla y el tomate en gajos. Cocina el arroz y fríe las papas.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="paso-preparacion">
+              <div class="paso-numero">02</div>
+              <h3 class="h5 fw-bold">Saltea a fuego alto</h3>
+              <p class="text-muted mb-0" style="font-size:14px;">Dora la carne. Agrega la cebolla, el tomate y el ajo; incorpora sillao y vinagre al gusto.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="paso-preparacion">
+              <div class="paso-numero">03</div>
+              <h3 class="h5 fw-bold">Sirve y disfruta</h3>
+              <p class="text-muted mb-0" style="font-size:14px;">Añade sal, pimienta y culantro. Sirve de inmediato con las papas doradas y el arroz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function comprarIngredientesReceta() {
+      // Agregar los ingredientes al carrito
+      agregarAlCarrito(13, 1); // Carne de res
+      agregarAlCarrito(14, 1); // Papa amarilla
+      agregarAlCarrito(7, 1);  // Tomate
+      agregarAlCarrito(6, 1);  // Arroz
+      agregarAlCarrito(10, 1); // Aceite
+      mostrarToast("¡Ingredientes agregados al carrito!");
+      setTimeout(() => {
+        window.location.href = 'carrito.html';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
