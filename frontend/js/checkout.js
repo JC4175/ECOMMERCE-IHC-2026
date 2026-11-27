@@ -1,7 +1,3 @@
-/* ============================================================
-   MINIMARKET ESCOBAR — checkout.js
-   Lógica del proceso de compra, entrega, validaciones y pago
-   ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCheckoutResumen();
