@@ -84,6 +84,9 @@ select:focus-visible {
    HEADER PRINCIPAL
    ============================================================ */
 .header-main {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   background-color: var(--color-white);
   height: var(--header-height);
   border-bottom: 1px solid var(--color-border);

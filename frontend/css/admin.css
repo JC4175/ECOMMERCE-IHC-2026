@@ -148,6 +148,22 @@
   .admin-sidebar {
     width: 100%;
   }
+  .admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .admin-menu li a {
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .admin-topbar {
+    height: auto;
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
   .admin-body {
     padding: 16px;
   }

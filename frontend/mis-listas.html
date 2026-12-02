@@ -38,35 +38,36 @@
   <link rel="stylesheet" href="css/accessibility.css">
 </head>
 <body>
-  <div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span></div></div>
-  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?"><button class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none"><i class="fa-regular fa-user me-2"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none"><div class="position-relative"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
-  <nav class="navbar-main"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link">Recetas</a></li><li><a href="mis-listas.html" class="nav-link active">Mis listas</a></li><li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1"></i> Categorías</a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1"></i> Ofertas</a></li></ul></div></nav>
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
+<div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1" aria-hidden="true"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> Todos los días · 8:00 a 22:00</span></div></div>
+  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?" aria-label="Buscar productos"><button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none" aria-label="Ir a mi cuenta"><i class="fa-regular fa-user me-2" aria-hidden="true"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none" aria-label="Ir al carrito de compras"><div class="position-relative"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block" aria-live="polite" aria-atomic="true"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
+  <nav class="navbar-main" aria-label="Menú principal de navegación"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link">Recetas</a></li><li><a href="mis-listas.html" class="nav-link active">Mis listas</a></li><li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1" aria-hidden="true"></i> Categorías</a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1" aria-hidden="true"></i> Ofertas</a></li></ul></div></nav>
 
-  <main class="py-4">
+  <main class="py-4" id="main-content" tabindex="-1">
     <div class="container-main">
       <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
         <div>
           <h1 class="page-title mb-1">Mis listas de compras</h1>
           <p class="text-muted mb-0">Organiza tus compras de manera fácil y rápida</p>
         </div>
-        <button class="btn btn-primary-custom" onclick="crearNuevaLista()"><i class="fa-solid fa-plus me-1"></i> Crear nueva lista</button>
+        <button class="btn btn-primary-custom" onclick="crearNuevaLista()"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Crear nueva lista</button>
       </div>
 
       <!-- TUS LISTAS GUARDADAS -->
       <h2 class="h5 fw-bold mb-3">Tus listas guardadas (3)</h2>
-      <div class="row g-3 mb-5">
+      <div class="row g-3 mb-5" aria-live="polite" aria-label="Mis listas de compras">
         <!-- Lista 1: Compra semanal -->
         <div class="col-md-4">
           <div class="card-lista selected">
-            <span class="badge bg-success position-absolute top-0 end-0 m-3 px-2 py-1"><i class="fa-solid fa-check me-1"></i> Seleccionada</span>
-            <div class="card-lista-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+            <span class="badge bg-success position-absolute top-0 end-0 m-3 px-2 py-1"><i class="fa-solid fa-check me-1" aria-hidden="true"></i> Seleccionada</span>
+            <div class="card-lista-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-1">Compra semanal</h3>
             <small class="text-muted d-block mb-3">Actualizada el 02 nov. 2026</small>
             <div class="d-flex justify-content-between align-items-end pt-2 border-top">
               <div><small class="text-muted d-block">6 productos</small><span class="fw-bold text-success" style="font-size:18px;">S/ 60.30</span></div>
               <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-pen-to-square"></i></button>
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-trash-can"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Editar lista"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Eliminar lista"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
               </div>
             </div>
           </div>
@@ -75,14 +76,14 @@
         <!-- Lista 2: Frutas y verduras -->
         <div class="col-md-4">
           <div class="card-lista">
-            <div class="card-lista-icon" style="background-color:#EBF5FF; color:#1565C0;"><i class="fa-solid fa-carrot"></i></div>
+            <div class="card-lista-icon" style="background-color:#EBF5FF; color:#1565C0;"><i class="fa-solid fa-carrot" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-1">Frutas y verduras</h3>
             <small class="text-muted d-block mb-3">Actualizada el 01 nov. 2026</small>
             <div class="d-flex justify-content-between align-items-end pt-2 border-top">
               <div><small class="text-muted d-block">5 productos</small><span class="fw-bold text-success" style="font-size:18px;">S/ 28.40</span></div>
               <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-pen-to-square"></i></button>
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-trash-can"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Editar lista"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Eliminar lista"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
               </div>
             </div>
           </div>
@@ -91,14 +92,14 @@
         <!-- Lista 3: Despensa -->
         <div class="col-md-4">
           <div class="card-lista">
-            <div class="card-lista-icon" style="background-color:#FEF3DC; color:#B8740B;"><i class="fa-solid fa-box-archive"></i></div>
+            <div class="card-lista-icon" style="background-color:#FEF3DC; color:#B8740B;"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-1">Despensa</h3>
             <small class="text-muted d-block mb-3">Actualizada el 30 oct. 2026</small>
             <div class="d-flex justify-content-between align-items-end pt-2 border-top">
               <div><small class="text-muted d-block">8 productos</small><span class="fw-bold text-success" style="font-size:18px;">S/ 94.60</span></div>
               <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-pen-to-square"></i></button>
-                <button class="btn btn-sm btn-link text-muted p-0"><i class="fa-regular fa-trash-can"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Editar lista"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>
+                <button class="btn btn-sm btn-link text-muted p-0" aria-label="Eliminar lista"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
               </div>
             </div>
           </div>
@@ -112,7 +113,7 @@
             <h2 class="h4 fw-bold mb-1">Compra semanal</h2>
             <small class="text-muted">6 productos · Actualizada el 02 nov. 2026</small>
           </div>
-          <button class="btn btn-outline-custom btn-sm"><i class="fa-solid fa-plus me-1"></i> Agregar productos</button>
+          <button class="btn btn-outline-custom btn-sm"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar productos</button>
         </div>
 
         <div class="row g-4">
@@ -129,20 +130,20 @@
                   </tr>
                 </thead>
                 <tbody style="font-size:14px;">
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Arroz extra Costeño</strong><br><small class="text-muted">Bolsa de 1 kg</small></td><td>2 un.</td><td>S/ 4.50</td><td class="text-end fw-bold">S/ 9.00</td></tr>
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Leche evaporada Gloria</strong><br><small class="text-muted">Lata de 390 g</small></td><td>3 un.</td><td>S/ 4.20</td><td class="text-end fw-bold">S/ 12.60</td></tr>
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Huevos pardos</strong><br><small class="text-muted">Bandeja de 15 unidades</small></td><td>1 un.</td><td>S/ 10.90</td><td class="text-end fw-bold">S/ 10.90</td></tr>
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Tomate italiano</strong><br><small class="text-muted">Fresco · Precio por kg</small></td><td>1 kg</td><td>S/ 5.90</td><td class="text-end fw-bold">S/ 5.90</td></tr>
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Plátano de seda</strong><br><small class="text-muted">Fresco · Precio por kg</small></td><td>2 kg</td><td>S/ 4.50</td><td class="text-end fw-bold">S/ 9.00</td></tr>
-                  <tr><td><input type="checkbox" class="form-check-input item-check"></td><td><strong>Aceite vegetal Primor</strong><br><small class="text-muted">Botella de 1 L</small></td><td>1 un.</td><td>S/ 12.90</td><td class="text-end fw-bold">S/ 12.90</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Arroz extra Costeño</strong><br><small class="text-muted">Bolsa de 1 kg</small></td><td>2 un.</td><td>S/ 4.50</td><td class="text-end fw-bold">S/ 9.00</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Leche evaporada Gloria</strong><br><small class="text-muted">Lata de 390 g</small></td><td>3 un.</td><td>S/ 4.20</td><td class="text-end fw-bold">S/ 12.60</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Huevos pardos</strong><br><small class="text-muted">Bandeja de 15 unidades</small></td><td>1 un.</td><td>S/ 10.90</td><td class="text-end fw-bold">S/ 10.90</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Tomate italiano</strong><br><small class="text-muted">Fresco · Precio por kg</small></td><td>1 kg</td><td>S/ 5.90</td><td class="text-end fw-bold">S/ 5.90</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Plátano de seda</strong><br><small class="text-muted">Fresco · Precio por kg</small></td><td>2 kg</td><td>S/ 4.50</td><td class="text-end fw-bold">S/ 9.00</td></tr>
+                  <tr><td><input type="checkbox" class="form-check-input item-check" aria-label="Marcar producto como comprado"></td><td><strong>Aceite vegetal Primor</strong><br><small class="text-muted">Botella de 1 L</small></td><td>1 un.</td><td>S/ 12.90</td><td class="text-end fw-bold">S/ 12.90</td></tr>
                 </tbody>
               </table>
             </div>
-            <small class="text-muted"><i class="fa-solid fa-check-double me-1"></i> Marca la casilla cuando hayas comprado un producto.</small>
+            <small class="text-muted"><i class="fa-solid fa-check-double me-1" aria-hidden="true"></i> Marca la casilla cuando hayas comprado un producto.</small>
           </div>
 
           <div class="col-lg-4">
-            <div class="resumen-card">
+            <div class="resumen-card" aria-live="polite" aria-label="Resumen de tu lista">
               <h3 class="fw-bold mb-2">Resumen de tu lista</h3>
               <p class="text-muted" style="font-size:13px;">Productos comprados: <span id="compradosCount" class="fw-bold text-success">0 de 6</span></p>
               <div class="mb-3">
@@ -151,11 +152,11 @@
               </div>
               <p class="text-muted mb-3" style="font-size:12px;">Los precios pueden variar al momento de realizar tu compra.</p>
               <button class="btn btn-primary-custom w-100 btn-lg mb-2" onclick="agregarTodaLaListaAlCarrito()">
-                <i class="fa-solid fa-cart-shopping me-2"></i> Agregar todos al carrito
+                <i class="fa-solid fa-cart-shopping me-2" aria-hidden="true"></i> Agregar todos al carrito
               </button>
               <a href="catalogo.html" class="btn btn-outline-secondary w-100">Seguir comprando</a>
               <div class="resumen-seguridad mt-3">
-                <i class="fa-solid fa-clipboard-check text-success me-2"></i>
+                <i class="fa-solid fa-clipboard-check text-success me-2" aria-hidden="true"></i>
                 <small>Tu lista queda guardada para que puedas volver a comprar sin empezar de cero.</small>
               </div>
             </div>
@@ -165,7 +166,7 @@
     </div>
   </main>
 
-  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
+  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>

@@ -15,15 +15,31 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="../css/accessibility.css">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('minimarket_escobar_user');
+        var user = raw ? JSON.parse(raw) : null;
+        if (!user) {
+          window.location.replace('../login.html?reason=auth_required');
+        } else if (user.rol !== 'admin' && user.rol !== 'empleado') {
+          window.location.replace('../index.html');
+        }
+      } catch (e) {
+        window.location.replace('../login.html?reason=auth_required');
+      }
+    })();
+  </script>
 </head>
 <body>
 
-  <div class="admin-layout">
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
+<div class="admin-layout">
     
     <aside class="admin-sidebar">
       <div class="admin-sidebar-header">
         <a href="../index.html" class="logo text-decoration-none">
-          <i class="fa-solid fa-basket-shopping logo-icon text-white"></i>
+          <i class="fa-solid fa-basket-shopping logo-icon text-white" aria-hidden="true"></i>
           <div class="logo-text">
             <span class="logo-mini text-white-50">MINIMARKET</span>
             <span class="logo-name text-white">ESCOBAR</span>
@@ -32,23 +48,25 @@
         <small class="d-block text-white-50 mt-2" style="font-size:11px;">Panel Administrativo v1.0</small>
       </div>
 
-      <ul class="admin-menu">
-        <li><a href="dashboard.html" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
-        <li><a href="../catalogo.html"><i class="fa-solid fa-boxes-stacked"></i> Productos (204)</a></li>
-        <li><a href="../carrito.html"><i class="fa-solid fa-cash-register"></i> Punto de Venta</a></li>
-        <li><a href="#"><i class="fa-solid fa-truck-ramp-box"></i> Pedidos Delivery</a></li>
-        <li><a href="#"><i class="fa-solid fa-triangle-exclamation"></i> Alertas de Stock</a></li>
-        <li><a href="#"><i class="fa-solid fa-users"></i> Clientes y Roles</a></li>
-        <li><a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Reportes</a></li>
-      </ul>
+      <nav aria-label="Menú de administración">
+        <ul class="admin-menu">
+        <li data-permission="dashboard"><a href="dashboard.html" class="active"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Dashboard</a></li>
+        <li data-permission="productos"><a href="../catalogo.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Productos (204)</a></li>
+        <li data-permission="pos"><a href="../carrito.html"><i class="fa-solid fa-cash-register" aria-hidden="true"></i> Punto de Venta</a></li>
+        <li data-permission="pedidos"><a href="#pedidosRecientes"><i class="fa-solid fa-truck-ramp-box" aria-hidden="true"></i> Pedidos Delivery</a></li>
+        <li data-permission="inventario"><a href="#alertasInventario"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Alertas de Stock</a></li>
+        <li data-permission="usuarios"><a href="#usuariosRoles" data-admin-only="true"><i class="fa-solid fa-users" aria-hidden="true"></i> Clientes y Roles</a></li>
+        <li data-permission="reportes"><a href="#reportesVentas" data-admin-only="true"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Reportes</a></li>
+        </ul>
+      </nav>
 
       <div class="admin-sidebar-footer">
         <div class="d-flex align-items-center gap-2 mb-2 text-white">
-          <i class="fa-solid fa-user-shield fs-5 text-warning"></i>
-          <div><strong style="font-size:13px;">El Admin HEHE</strong><br><small class="text-white-50">Administrador</small></div>
+          <i class="fa-solid fa-user-shield fs-5 text-warning" aria-hidden="true"></i>
+          <div><strong id="adminUserName" style="font-size:13px;">Administrador</strong><br><small id="adminUserRole" class="text-white-50">Personal autorizado</small></div>
         </div>
-        <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="fa-solid fa-store me-1"></i> Ir a la tienda</a>
-        <button onclick="localStorage.removeItem('minimarket_escobar_user'); window.location.href='../login.html';" class="btn btn-sm btn-danger w-100"><i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Cerrar sesión</button>
+        <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="fa-solid fa-store me-1" aria-hidden="true"></i> Ir a la tienda</a>
+        <button type="button" onclick="logout()" class="btn btn-sm btn-danger w-100"><i class="fa-solid fa-arrow-right-from-bracket me-1" aria-hidden="true"></i> Cerrar sesión</button>
       </div>
     </aside>
 
@@ -61,29 +79,29 @@
           <small class="text-muted">Cajamarca, Perú · Datos en tiempo real</small>
         </div>
         <div class="d-flex align-items-center gap-3">
-          <button class="btn btn-outline-secondary btn-sm position-relative">
-            <i class="fa-regular fa-bell"></i>
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">4</span>
+          <button class="btn btn-outline-secondary btn-sm position-relative" aria-label="Notificaciones, 4 pendientes">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" aria-hidden="true">4</span>
           </button>
-          <button class="btn btn-primary-custom btn-sm" onclick="alert('Exportando reporte diario de ventas (PDF)...')">
-            <i class="fa-solid fa-download me-1"></i> Exportar Reporte
+          <button type="button" class="btn btn-primary-custom btn-sm" onclick="exportarReporteAdmin()">
+            <i class="fa-solid fa-download me-1" aria-hidden="true"></i> Exportar Reporte
           </button>
         </div>
       </header>
 
       <!-- BODY DASHBOARD -->
-      <main class="admin-body">
+      <main class="admin-body" id="main-content" tabindex="-1">
         <!-- 4 STAT CARDS -->
-        <div class="row g-3 mb-4">
+        <div class="row g-3 mb-4" role="region" aria-label="Métricas principales">
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div class="stat-icon" style="background-color:#E8F5EE; color:#23834B;">
-                <i class="fa-solid fa-sack-dollar"></i>
+                <i class="fa-solid fa-sack-dollar" aria-hidden="true"></i>
               </div>
               <div class="stat-info">
                 <h3>Ventas de hoy</h3>
                 <div class="stat-value">S/ 2,450.80</div>
-                <div class="stat-trend text-success"><i class="fa-solid fa-arrow-trend-up me-1"></i> +14.2% vs ayer</div>
+                <div class="stat-trend text-success"><i class="fa-solid fa-arrow-trend-up me-1" aria-hidden="true"></i> +14.2% vs ayer</div>
               </div>
             </div>
           </div>
@@ -91,12 +109,12 @@
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div class="stat-icon" style="background-color:#EBF5FF; color:#1565C0;">
-                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
               </div>
               <div class="stat-info">
                 <h3>Pedidos registrados</h3>
                 <div class="stat-value">38 pedidos</div>
-                <div class="stat-trend text-success"><i class="fa-solid fa-truck me-1"></i> 26 por delivery</div>
+                <div class="stat-trend text-success"><i class="fa-solid fa-truck me-1" aria-hidden="true"></i> 26 por delivery</div>
               </div>
             </div>
           </div>
@@ -104,12 +122,12 @@
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div class="stat-icon" style="background-color:#FEF3DC; color:#B8740B;">
-                <i class="fa-solid fa-boxes-stacked"></i>
+                <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
               </div>
               <div class="stat-info">
                 <h3>Catálogo de productos</h3>
                 <div class="stat-value">204 ítems</div>
-                <div class="stat-trend text-muted"><i class="fa-solid fa-check me-1"></i> 8 categorías activas</div>
+                <div class="stat-trend text-muted"><i class="fa-solid fa-check me-1" aria-hidden="true"></i> 8 categorías activas</div>
               </div>
             </div>
           </div>
@@ -117,19 +135,19 @@
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div class="stat-icon" style="background-color:#FDECEA; color:#D93025;">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
               </div>
               <div class="stat-info">
                 <h3>Stock bajo / Crítico</h3>
                 <div class="stat-value">4 productos</div>
-                <div class="stat-trend text-danger"><i class="fa-solid fa-clock me-1"></i> Requiere reposición</div>
+                <div class="stat-trend text-danger"><i class="fa-solid fa-clock me-1" aria-hidden="true"></i> Requiere reposición</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- GRÁFICOS (Chart.js) -->
-        <div class="row g-4 mb-4">
+        <div class="row g-4 mb-4" role="region" aria-label="Gráficos de ventas">
           <div class="col-lg-8">
             <div class="bg-white border rounded-4 p-4 shadow-sm h-100">
               <div class="d-flex justify-content-between align-items-center mb-3">
@@ -139,7 +157,7 @@
                 </div>
                 <span class="badge bg-success-subtle text-success">Semana 11</span>
               </div>
-              <canvas id="ventasChart" height="110"></canvas>
+              <canvas id="ventasChart" height="110" role="img" aria-label="Gráfico de evolución de ventas semanales de lunes a domingo"></canvas>
             </div>
           </div>
 
@@ -147,30 +165,30 @@
             <div class="bg-white border rounded-4 p-4 shadow-sm h-100">
               <h2 class="h5 fw-bold mb-1">Ventas por Categoría</h2>
               <small class="text-muted d-block mb-3">Distribución del volumen de ventas</small>
-              <canvas id="categoriaChart" height="200"></canvas>
+              <canvas id="categoriaChart" height="200" role="img" aria-label="Gráfico de ventas por categoría: Frutas y Verduras 35%, Abarrotes 25%, Lácteos 18%, Carnes 14%, Bebidas 8%"></canvas>
             </div>
           </div>
         </div>
 
         <!-- TABLA DE PEDIDOS Y ALERTAS DE INVENTARIO -->
-        <div class="row g-4">
+        <div class="row g-4" role="region" aria-label="Pedidos y alertas de inventario">
           <!-- Pedidos recientes -->
-          <div class="col-lg-8">
+          <div class="col-lg-8" id="pedidosRecientes">
             <div class="bg-white border rounded-4 p-4 shadow-sm">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h5 fw-bold mb-0">Pedidos Recientes</h2>
-                <a href="#" class="link-green">Ver todos los pedidos</a>
+                <a href="#pedidosRecientes" class="link-green">Ver todos los pedidos</a>
               </div>
               <div class="table-responsive">
                 <table class="table align-middle" aria-label="Pedidos recientes">
                   <thead class="table-light" style="font-size:11px;">
                     <tr>
-                      <th>PEDIDO</th>
-                      <th>CLIENTE</th>
-                      <th>TIPO</th>
-                      <th>TOTAL</th>
-                      <th>ESTADO</th>
-                      <th class="text-end">ACCIÓN</th>
+                      <th scope="col">PEDIDO</th>
+                      <th scope="col">CLIENTE</th>
+                      <th scope="col">TIPO</th>
+                      <th scope="col">TOTAL</th>
+                      <th scope="col">ESTADO</th>
+                      <th scope="col" class="text-end">ACCIÓN</th>
                     </tr>
                   </thead>
                   <tbody style="font-size:13px;">
@@ -180,7 +198,7 @@
                       <td><span class="badge bg-primary-subtle text-primary">Delivery</span></td>
                       <td class="fw-bold">S/ 53.57</td>
                       <td><span class="badge bg-warning text-dark">En camino</span></td>
-                      <td class="text-end"><button class="btn btn-sm btn-outline-success">Detalle</button></td>
+                      <td class="text-end"><button class="btn btn-sm btn-outline-success" aria-label="Ver detalle del pedido ME-001248">Detalle</button></td>
                     </tr>
                     <tr>
                       <td><strong>#ME-001247</strong></td>
@@ -188,7 +206,7 @@
                       <td><span class="badge bg-secondary-subtle text-secondary">Retiro tienda</span></td>
                       <td class="fw-bold">S/ 34.00</td>
                       <td><span class="badge bg-success">Entregado</span></td>
-                      <td class="text-end"><button class="btn btn-sm btn-outline-success">Detalle</button></td>
+                      <td class="text-end"><button class="btn btn-sm btn-outline-success" aria-label="Ver detalle del pedido ME-001247">Detalle</button></td>
                     </tr>
                     <tr>
                       <td><strong>#ME-001246</strong></td>
@@ -196,7 +214,7 @@
                       <td><span class="badge bg-primary-subtle text-primary">Delivery</span></td>
                       <td class="fw-bold">S/ 86.20</td>
                       <td><span class="badge bg-info text-dark">Preparando</span></td>
-                      <td class="text-end"><button class="btn btn-sm btn-outline-success">Detalle</button></td>
+                      <td class="text-end"><button class="btn btn-sm btn-outline-success" aria-label="Ver detalle del pedido ME-001246">Detalle</button></td>
                     </tr>
                     <tr>
                       <td><strong>#ME-001245</strong></td>
@@ -204,7 +222,7 @@
                       <td><span class="badge bg-primary-subtle text-primary">Delivery</span></td>
                       <td class="fw-bold">S/ 47.57</td>
                       <td><span class="badge bg-success">Entregado</span></td>
-                      <td class="text-end"><button class="btn btn-sm btn-outline-success">Detalle</button></td>
+                      <td class="text-end"><button class="btn btn-sm btn-outline-success" aria-label="Ver detalle del pedido ME-001245">Detalle</button></td>
                     </tr>
                   </tbody>
                 </table>
@@ -213,7 +231,7 @@
           </div>
 
           <!-- Alertas de Stock y Vencimiento -->
-          <div class="col-lg-4">
+          <div class="col-lg-4" id="alertasInventario">
             <div class="bg-white border rounded-4 p-4 shadow-sm h-100">
               <h2 class="h5 fw-bold mb-1">Alertas de Inventario</h2>
               <small class="text-muted d-block mb-3">Requerimiento RF05 & RF06</small>
@@ -305,6 +323,32 @@
           plugins: {
             legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
           }
+        }
+      });
+    });
+  </script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    function exportarReporteAdmin() {
+      if (typeof mostrarToast === 'function') {
+        mostrarToast('Reporte diario de ventas generado correctamente.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireStaffAuth();
+      if (!user) return;
+
+      const nameEl = document.getElementById('adminUserName');
+      const roleEl = document.getElementById('adminUserRole');
+      if (nameEl) nameEl.textContent = user.nombre;
+      if (roleEl) roleEl.textContent = user.rol === 'admin' ? 'Administrador' : 'Personal / Caja';
+
+      document.querySelectorAll('[data-permission]').forEach((item) => {
+        const perm = item.getAttribute('data-permission');
+        if (!hasPermission(perm)) {
+          item.classList.add('d-none');
         }
       });
     });

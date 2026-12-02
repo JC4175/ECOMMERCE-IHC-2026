@@ -75,10 +75,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (filtrados.length === 0) {
       grid.innerHTML = `
-        <div class="col-12 text-center p-5">
-          <i class="fa-solid fa-box-open mb-3" style="font-size:42px; color:var(--color-text-muted);"></i>
+        <div class="col-12 text-center p-5" role="status">
+          <i class="fa-solid fa-box-open mb-3" style="font-size:42px; color:var(--color-text-muted);" aria-hidden="true"></i>
           <h3>No encontramos productos</h3>
           <p class="text-muted">Prueba cambiando tus filtros o buscando con otra palabra.</p>
+          <a href="catalogo.html" class="btn btn-outline-success btn-sm mt-2">Ver todo el catálogo</a>
         </div>
       `;
       return;
@@ -90,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="card-producto-img">
             ${prod.descuento ? `<span class="badge-descuento">${prod.descuento}</span>` : ''}
             ${!prod.enStock ? `<span class="badge-sin-stock">Sin stock</span>` : ''}
-            <button class="btn-favorito" onclick="toggleFavorito(this, ${prod.id})" aria-label="Guardar en favoritos"><i class="fa-regular fa-heart"></i></button>
+            <button class="btn-favorito" onclick="toggleFavorito(this, ${prod.id})" aria-label="Guardar ${prod.nombre} en favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
             <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
           </div>
           <div class="card-producto-body">
@@ -104,13 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="card-producto-cantidad">
               <span style="font-size:12px;">Cantidad</span>
               <div class="cantidad-control">
-                <button class="btn-qty" onclick="ajustarQtyCard(this, -1)" aria-label="Disminuir">−</button>
-                <input type="number" value="1" min="1" class="qty-input" id="qty-card-${prod.id}" aria-label="Cantidad">
-                <button class="btn-qty" onclick="ajustarQtyCard(this, 1)" aria-label="Aumentar">+</button>
+                <button class="btn-qty" onclick="ajustarQtyCard(this, -1)" aria-label="Disminuir cantidad de ${prod.nombre}">−</button>
+                <input type="number" value="1" min="1" class="qty-input" id="qty-card-${prod.id}" aria-label="Cantidad de ${prod.nombre}">
+                <button class="btn-qty" onclick="ajustarQtyCard(this, 1)" aria-label="Aumentar cantidad de ${prod.nombre}">+</button>
               </div>
             </div>
             <button class="btn btn-agregar" onclick="agregarConQty(${prod.id})" ${!prod.enStock ? 'disabled' : ''}>
-              <i class="fa-solid fa-plus me-1"></i> ${prod.enStock ? 'Agregar al carrito' : 'Agotado'}
+              <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> ${prod.enStock ? 'Agregar al carrito' : 'Agotado'}
             </button>
           </div>
         </div>

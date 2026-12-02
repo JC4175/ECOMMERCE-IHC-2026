@@ -17,48 +17,49 @@
 <body>
 
 
-  <div class="top-bar">
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
+<div class="top-bar">
     <div class="container-main d-flex justify-content-between align-items-center">
-      <span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span>
-      <span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span>
+      <span><i class="fa-solid fa-seedling me-1" aria-hidden="true"></i> Tu minimarket de siempre, ahora más cerca.</span>
+      <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> Todos los días · 8:00 a 22:00</span>
     </div>
   </div>
 
   <header class="header-main">
     <div class="container-main d-flex align-items-center justify-content-between">
       <a href="index.html" class="logo d-flex align-items-center text-decoration-none">
-        <i class="fa-solid fa-basket-shopping logo-icon"></i>
+        <i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i>
         <div class="logo-text">
           <span class="logo-mini">MINIMARKET</span>
           <span class="logo-name">ESCOBAR</span>
         </div>
       </a>
       <div class="header-location d-none d-md-flex align-items-center">
-        <i class="fa-solid fa-location-dot me-2"></i>
+        <i class="fa-solid fa-location-dot me-2" aria-hidden="true"></i>
         <div>
           <small class="d-block text-muted" style="font-size:11px;">¿Dónde entregamos?</small>
-          <span class="fw-semibold" style="font-size:14px;">Ingresa tu dirección <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></span>
+          <span class="fw-semibold" style="font-size:14px;">Ingresa tu dirección <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i></span>
         </div>
       </div>
       <div class="header-search d-none d-lg-flex">
         <input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?" aria-label="Buscar productos">
-        <button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       </div>
       <div class="header-actions d-flex align-items-center gap-3">
-        <a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none">
-          <i class="fa-regular fa-user me-2"></i>
+        <a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none" aria-label="Ir a mi cuenta">
+          <i class="fa-regular fa-user me-2" aria-hidden="true"></i>
           <div>
             <small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small>
             <span class="fw-semibold" style="font-size:14px;">Mi cuenta</span>
           </div>
         </a>
         <div class="header-divider d-none d-md-block"></div>
-        <a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none">
+        <a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none" aria-label="Ir al carrito de compras">
           <div class="position-relative">
-            <i class="fa-solid fa-cart-shopping"></i>
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             <span class="cart-badge" id="cartBadge">0</span>
           </div>
-          <div class="ms-2 d-none d-md-block">
+          <div class="ms-2 d-none d-md-block" aria-live="polite" aria-atomic="true">
             <small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small>
             <span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span>
           </div>
@@ -67,59 +68,36 @@
     </div>
   </header>
 
-  <nav class="navbar-main">
+  <nav class="navbar-main" aria-label="Menú principal de navegación">
     <div class="container-main d-flex align-items-center justify-content-between">
       <ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled">
         <li><a href="index.html" class="nav-link active">Inicio</a></li>
         <li><a href="recetas.html" class="nav-link">Recetas</a></li>
         <li><a href="mis-listas.html" class="nav-link">Mis listas</a></li>
-        <li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1"></i> Categorías <i class="fa-solid fa-chevron-down ms-1" style="font-size:10px;"></i></a></li>
-        <li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1"></i> Ofertas</a></li>
+        <li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1" aria-hidden="true"></i> Categorías <i class="fa-solid fa-chevron-down ms-1" style="font-size:10px;" aria-hidden="true"></i></a></li>
+        <li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1" aria-hidden="true"></i> Ofertas</a></li>
       </ul>
       <a href="#" class="nav-help d-none d-md-flex align-items-center text-decoration-none">
-        <i class="fa-regular fa-circle-question me-1"></i> ¿Necesitas ayuda?
+        <i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i> ¿Necesitas ayuda?
       </a>
     </div>
   </nav>
 
-  <main class="section-login">
+  <main class="section-login" id="main-content" tabindex="-1">
     <div class="container-main">
       <div class="text-center mb-4">
         <h1 class="page-title">Bienvenido a Minimarket Escobar</h1>
         <p class="text-muted">Ingresa o crea tu cuenta para disfrutar de una mejor experiencia</p>
       </div>
 
+      <div id="authFeedback" class="alert d-none mx-auto mb-4" style="max-width: 920px;" role="alert" aria-live="polite"></div>
+
       <div class="row g-4 justify-content-center">
-        <!-- ACCESO RÁPIDO PARA PRUEBAS Y PERSONAL DE TIENDA -->
-        <div class="col-12 col-lg-10">
-          <div class="p-3 bg-white border rounded-4 shadow-sm mb-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-              <div class="stat-icon p-2 rounded-3 bg-success-subtle text-success fs-4">
-                <i class="fa-solid fa-user-shield"></i>
-              </div>
-              <div>
-                <strong class="d-block" style="font-size:15px;">¿Eres personal del Minimarket o Administrador?</strong>
-                <small class="text-muted">Inicia con 1 clic para evaluar las pantallas según tu rol (RF01 y RN12):</small>
-              </div>
-            </div>
-            <div class="d-flex gap-2 flex-wrap">
-              <button type="button" class="btn btn-outline-success btn-sm px-3 py-2 fw-semibold" onclick="loginRapido('admin')">
-                <i class="fa-solid fa-gauge me-1"></i> Entrar como Administrador
-              </button>
-              <button type="button" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold" onclick="loginRapido('empleado')">
-                <i class="fa-solid fa-cash-register me-1"></i> Entrar como Personal/Caja
-              </button>
-              <button type="button" class="btn btn-outline-secondary btn-sm px-3 py-2" onclick="loginRapido('cliente')">
-                <i class="fa-solid fa-user me-1"></i> Entrar como Cliente
-              </button>
-            </div>
-          </div>
-                
         <div class="col-md-5">
           <div class="auth-card">
             <div class="auth-card-header">
               <div class="auth-icon login-icon">
-                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
               </div>
               <div>
                 <h2 class="auth-card-title">INICIAR SESIÓN</h2>
@@ -137,7 +115,7 @@
                 <div class="input-group">
                   <input type="password" class="form-control form-control-lg" id="loginPassword" placeholder="Ingresa tu contraseña" required aria-required="true">
                   <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('loginPassword', this)" aria-label="Mostrar contraseña">
-                    <i class="fa-regular fa-eye"></i>
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
@@ -157,7 +135,7 @@
           <div class="auth-card">
             <div class="auth-card-header">
               <div class="auth-icon register-icon">
-                <i class="fa-solid fa-user-plus"></i>
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
               </div>
               <div>
                 <h2 class="auth-card-title">CREAR CUENTA</h2>
@@ -183,25 +161,25 @@
                 </div>
                 <div class="col-6">
                   <label for="regTelefono" class="form-label fw-semibold">Teléfono</label>
-                  <input type="tel" class="form-control form-control-lg" id="regTelefono" placeholder="Ingresa tu teléfono" required>
+                  <input type="tel" class="form-control form-control-lg" id="regTelefono" placeholder="Ej. 987654321" pattern="[0-9+\-\s]{7,15}" required>
                 </div>
               </div>
               <div class="row g-3 mt-1">
                 <div class="col-6">
                   <label for="regPassword" class="form-label fw-semibold">Contraseña</label>
                   <div class="input-group">
-                    <input type="password" class="form-control form-control-lg" id="regPassword" placeholder="Crea una contraseña" required>
+                    <input type="password" class="form-control form-control-lg" id="regPassword" placeholder="Crea una contraseña" minlength="8" required>
                     <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('regPassword', this)" aria-label="Mostrar contraseña">
-                      <i class="fa-regular fa-eye"></i>
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>
                   </div>
                 </div>
                 <div class="col-6">
                   <label for="regPasswordConfirm" class="form-label fw-semibold">Confirmar contraseña</label>
                   <div class="input-group">
-                    <input type="password" class="form-control form-control-lg" id="regPasswordConfirm" placeholder="Repite tu contraseña" required>
+                    <input type="password" class="form-control form-control-lg" id="regPasswordConfirm" placeholder="Repite tu contraseña" minlength="8" required>
                     <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('regPasswordConfirm', this)" aria-label="Mostrar contraseña">
-                      <i class="fa-regular fa-eye"></i>
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>
                   </div>
                 </div>
@@ -221,7 +199,7 @@
 
       <!-- Continuar como invitado -->
       <div class="text-center mt-4 mb-5">
-        <a href="index.html" class="link-green fw-semibold">Continuar como invitado <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        <a href="index.html" class="link-green fw-semibold">Continuar como invitado <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
       </div>
     </div>
   </main>
@@ -232,21 +210,21 @@
       <div class="row g-4 text-center">
         <div class="col-md-4">
           <div class="beneficio-item">
-            <i class="fa-solid fa-truck-fast beneficio-icon"></i>
+            <i class="fa-solid fa-truck-fast beneficio-icon" aria-hidden="true"></i>
             <h3>De nuestra tienda a tu puerta</h3>
             <p>Elige tu dirección y revisa la cobertura.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="beneficio-item">
-            <i class="fa-solid fa-leaf beneficio-icon"></i>
+            <i class="fa-solid fa-leaf beneficio-icon" aria-hidden="true"></i>
             <h3>Frescura que se nota</h3>
             <p>Seleccionamos cada producto para ti.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="beneficio-item">
-            <i class="fa-solid fa-shield-check beneficio-icon"></i>
+            <i class="fa-solid fa-shield-check beneficio-icon" aria-hidden="true"></i>
             <h3>Compra con tranquilidad</h3>
             <p>Tus datos y pagos siempre protegidos.</p>
           </div>
@@ -261,7 +239,7 @@
       <div class="row g-4">
         <div class="col-md-3">
           <div class="footer-logo d-flex align-items-center mb-3">
-            <i class="fa-solid fa-basket-shopping logo-icon"></i>
+            <i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i>
             <div class="logo-text">
               <span class="logo-mini">MINIMARKET</span>
               <span class="logo-name">ESCOBAR</span>
@@ -269,8 +247,8 @@
           </div>
           <p class="footer-desc">Lo que necesitas, cerca de ti. Calidad, frescura y la atención de tu minimarket de confianza.</p>
           <div class="footer-social">
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
           </div>
         </div>
         <div class="col-md-3">
@@ -293,16 +271,16 @@
         </div>
         <div class="col-md-3">
           <h4>Estamos para ayudarte</h4>
-          <p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p>
+          <p><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i> hola@minimarketescobar.cl</p>
           <p>Lunes a domingo<br>8:00 a 22:00 h</p>
-          <a href="#" class="footer-chat"><i class="fa-regular fa-comment me-1"></i> Conversemos</a>
+          <a href="#" class="footer-chat"><i class="fa-regular fa-comment me-1" aria-hidden="true"></i> Conversemos</a>
         </div>
       </div>
       <hr class="footer-divider">
       <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap">
         <span>© 2026 Minimarket Escobar. Todos los derechos reservados.</span>
         <div class="footer-payment">
-          <i class="fa-solid fa-lock me-1"></i> Pago seguro
+          <i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Pago seguro
           <span class="ms-2 fw-bold">VISA</span>
           <span class="ms-1 fw-bold">Mastercard</span>
         </div>

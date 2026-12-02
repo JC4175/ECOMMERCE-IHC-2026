@@ -26,10 +26,12 @@ body {
   position: fixed;
   inset: auto max(16px, env(safe-area-inset-right)) max(80px, calc(env(safe-area-inset-bottom) + 72px)) auto;
   width: min(440px, calc(100vw - 32px));
+  box-sizing: border-box;
   max-width: none;
   max-height: min(80vh, 760px);
   padding: 0;
   overflow: hidden;
+  overflow-wrap: anywhere;
   border: 1px solid #68756c;
   border-radius: 16px;
   background: #fff;
@@ -43,6 +45,8 @@ body {
 }
 
 .accessibility-dialog__content {
+  box-sizing: border-box;
+  min-width: 0;
   max-height: min(80vh, 760px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -55,6 +59,10 @@ body {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+.accessibility-dialog__header > div {
+  min-width: 0;
 }
 
 .accessibility-dialog__header h2 {
@@ -113,8 +121,10 @@ body {
 .accessibility-option {
   position: relative;
   display: flex;
+  min-width: 0;
   min-height: 44px;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 8px 10px;
   border: 1px solid #68756c;
@@ -139,6 +149,7 @@ body {
 
 .accessibility-size-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -157,6 +168,7 @@ body {
 
 .accessibility-selects label {
   display: grid;
+  min-width: 0;
   gap: 5px;
   color: #202820;
   font-weight: 600;

@@ -40,11 +40,12 @@
   <link rel="stylesheet" href="css/accessibility.css">
 </head>
 <body>
-  <div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span></div></div>
-  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?"><button class="btn btn-search"><i class="fa-solid fa-magnifying-glass"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none"><i class="fa-regular fa-user me-2"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none"><div class="position-relative"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
-  <nav class="navbar-main"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link active">Recetas</a></li><li><a href="mis-listas.html" class="nav-link">Mis listas</a></li><li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1"></i> Categorías</a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1"></i> Ofertas</a></li></ul><nav aria-label="breadcrumb" class="d-none d-md-block"><ol class="breadcrumb mb-0" style="font-size:13px;"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="recetas.html">Recetas</a></li><li class="breadcrumb-item active">Lomo Saltado</li></ol></nav></div></nav>
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
+<div class="top-bar"><div class="container-main d-flex justify-content-between align-items-center"><span><i class="fa-solid fa-seedling me-1" aria-hidden="true"></i> Tu minimarket de siempre, ahora más cerca.</span><span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> Todos los días · 8:00 a 22:00</span></div></div>
+  <header class="header-main"><div class="container-main d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center text-decoration-none"><i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></a><div class="header-search d-none d-lg-flex"><input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?" aria-label="Buscar productos"><button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></div><div class="header-actions d-flex align-items-center gap-3"><a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none" aria-label="Ir a mi cuenta"><i class="fa-regular fa-user me-2" aria-hidden="true"></i><div><small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small><span class="fw-semibold" style="font-size:14px;">Mi cuenta</span></div></a><div class="header-divider d-none d-md-block"></div><a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none" aria-label="Ir al carrito de compras"><div class="position-relative"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-badge" id="cartBadge">0</span></div><div class="ms-2 d-none d-md-block" aria-live="polite" aria-atomic="true"><small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small><span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span></div></a></div></div></header>
+  <nav class="navbar-main" aria-label="Menú principal de navegación"><div class="container-main d-flex align-items-center justify-content-between"><ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled"><li><a href="index.html" class="nav-link">Inicio</a></li><li><a href="recetas.html" class="nav-link active">Recetas</a></li><li><a href="mis-listas.html" class="nav-link">Mis listas</a></li><li><a href="categorias.html" class="nav-link"><i class="fa-solid fa-grid-2 me-1" aria-hidden="true"></i> Categorías</a></li><li><a href="ofertas.html" class="nav-link nav-ofertas"><i class="fa-solid fa-tag me-1" aria-hidden="true"></i> Ofertas</a></li></ul><nav aria-label="breadcrumb" class="d-none d-md-block"><ol class="breadcrumb mb-0" style="font-size:13px;"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="recetas.html">Recetas</a></li><li class="breadcrumb-item active">Lomo Saltado</li></ol></nav></div></nav>
 
-  <main class="py-4">
+  <main class="py-4" id="main-content" tabindex="-1">
     <div class="container-main">
       <!-- CABECERA DE RECETA -->
       <div class="row g-4 align-items-center mb-5">
@@ -58,12 +59,12 @@
             Un clásico peruano con carne jugosa, papas doradas y todo el sabor de casa. Prepáralo con ingredientes frescos y disfruta un almuerzo en familia.
           </p>
           <div class="d-flex gap-4 text-muted mb-3" style="font-size:14px;">
-            <span><i class="fa-regular fa-clock me-1 text-success"></i> <strong>35 min</strong></span>
-            <span><i class="fa-solid fa-users me-1 text-success"></i> <strong>4 porciones</strong></span>
+            <span><i class="fa-regular fa-clock me-1 text-success" aria-hidden="true"></i> <strong>35 min</strong></span>
+            <span><i class="fa-solid fa-users me-1 text-success" aria-hidden="true"></i> <strong>4 porciones</strong></span>
           </div>
 
           <div class="secreto-card">
-            <h4 class="fw-bold mb-1 text-success" style="font-size:14px;"><i class="fa-solid fa-lightbulb me-1"></i> El secreto está en el salteado</h4>
+            <h4 class="fw-bold mb-1 text-success" style="font-size:14px;"><i class="fa-solid fa-lightbulb me-1" aria-hidden="true"></i> El secreto está en el salteado</h4>
             <p class="mb-0 text-muted" style="font-size:13px;">Usa la sartén bien caliente y saltea la carne en tandas para mantenerla jugosa.</p>
           </div>
         </div>
@@ -87,19 +88,19 @@
                   </tr>
                 </thead>
                 <tbody style="font-size:14px;">
-                  <tr><td><strong>Carne de res para lomo</strong></td><td class="text-muted">600 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 22.00</td></tr>
-                  <tr><td><strong>Papa amarilla</strong></td><td class="text-muted">1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.00</td></tr>
-                  <tr><td><strong>Cebolla roja</strong></td><td class="text-muted">400 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 2.40</td></tr>
-                  <tr><td><strong>Tomate italiano</strong></td><td class="text-muted">300 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.77</td></tr>
-                  <tr><td><strong>Arroz extra</strong></td><td class="text-muted">Bolsa · 1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.50</td></tr>
-                  <tr><td><strong>Aceite vegetal</strong></td><td class="text-muted">Botella · 500 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 6.50</td></tr>
-                  <tr><td><strong>Sillao</strong></td><td class="text-muted">Frasco · 150 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 3.50</td></tr>
-                  <tr><td><strong>Vinagre tinto</strong></td><td class="text-muted">Frasco · 100 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.90</td></tr>
-                  <tr><td><strong>Ajo</strong></td><td class="text-muted">100 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.00</td></tr>
+                  <tr><td><strong>Carne de res para lomo</strong></td><td class="text-muted">600 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 22.00</td></tr>
+                  <tr><td><strong>Papa amarilla</strong></td><td class="text-muted">1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.00</td></tr>
+                  <tr><td><strong>Cebolla roja</strong></td><td class="text-muted">400 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 2.40</td></tr>
+                  <tr><td><strong>Tomate italiano</strong></td><td class="text-muted">300 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.77</td></tr>
+                  <tr><td><strong>Arroz extra</strong></td><td class="text-muted">Bolsa · 1 kg</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 4.50</td></tr>
+                  <tr><td><strong>Aceite vegetal</strong></td><td class="text-muted">Botella · 500 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 6.50</td></tr>
+                  <tr><td><strong>Sillao</strong></td><td class="text-muted">Frasco · 150 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 3.50</td></tr>
+                  <tr><td><strong>Vinagre tinto</strong></td><td class="text-muted">Frasco · 100 ml</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.90</td></tr>
+                  <tr><td><strong>Ajo</strong></td><td class="text-muted">100 g</td><td><span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>En stock</span></td><td class="text-end fw-bold">S/ 1.00</td></tr>
                 </tbody>
               </table>
             </div>
-            <small class="text-muted"><i class="fa-solid fa-info-circle me-1"></i> De tu despensa: sal, pimienta y culantro al gusto.</small>
+            <small class="text-muted"><i class="fa-solid fa-info-circle me-1" aria-hidden="true"></i> De tu despensa: sal, pimienta y culantro al gusto.</small>
           </div>
         </div>
 
@@ -113,8 +114,8 @@
               <span class="resumen-total-precio">S/ 47.57</span>
             </div>
             <p class="text-muted mb-4" style="font-size:12px;">Precios incluyen IGV. El envío se calcula en el carrito. El importe puede variar según el peso final.</p>
-            <button class="btn btn-primary-custom w-100 btn-lg" onclick="comprarIngredientesReceta()">
-              Comprar ingredientes <i class="fa-solid fa-arrow-right ms-2"></i>
+            <button class="btn btn-primary-custom w-100 btn-lg" onclick="comprarIngredientesReceta()" aria-label="Comprar todos los ingredientes de Lomo Saltado">
+              Comprar ingredientes <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
             </button>
             <small class="text-muted d-block mt-2 text-center" style="font-size:12px;">Revisa los productos y cantidades en el carrito antes de continuar.</small>
           </div>
@@ -151,20 +152,51 @@
     </div>
   </main>
 
-  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
+  <footer class="footer-main"><div class="container-main"><div class="row g-4"><div class="col-md-3"><div class="footer-logo d-flex align-items-center mb-3"><i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i><div class="logo-text"><span class="logo-mini">MINIMARKET</span><span class="logo-name">ESCOBAR</span></div></div><p class="footer-desc">Lo que necesitas, cerca de ti.</p></div><div class="col-md-3"><h4>Compra con nosotros</h4><ul class="footer-links"><li><a href="categorias.html">Todas las categorías</a></li><li><a href="ofertas.html">Ofertas de la semana</a></li><li><a href="recetas.html">Recetas para inspirarte</a></li><li><a href="mis-listas.html">Mis listas de compras</a></li></ul></div><div class="col-md-3"><h4>¿Cómo te ayudamos?</h4><ul class="footer-links"><li><a href="#">Despachos y cobertura</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li></ul></div><div class="col-md-3"><h4>Estamos para ayudarte</h4><p><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i> hola@minimarketescobar.cl</p><p>Lunes a domingo · 8:00 a 22:00 h</p></div></div><hr class="footer-divider"><div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap"><span>© 2026 Minimarket Escobar.</span><div class="footer-payment"><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Pago seguro <span class="ms-2 fw-bold">VISA Mastercard</span></div></div></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/auth.js"></script>
   <script>
+    let recetaActual = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof RECETAS_DATA === 'undefined') return;
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'lomo-saltado';
+      recetaActual = RECETAS_DATA.find(r => r.id === id) || RECETAS_DATA[0];
+      if (!recetaActual) return;
+
+      const heroImg = document.querySelector('.receta-hero-img');
+      const titleEl = document.querySelector('.page-title');
+      const descEl = titleEl ? titleEl.nextElementSibling : null;
+      const totalEl = document.querySelector('.resumen-total-precio');
+      const breadcrumbActive = document.querySelector('.breadcrumb-item.active');
+
+      if (heroImg && recetaActual.imagen) {
+        heroImg.src = recetaActual.imagen;
+        heroImg.alt = recetaActual.nombre;
+      }
+      if (titleEl) titleEl.textContent = recetaActual.nombre;
+      if (descEl) descEl.textContent = recetaActual.descripcion;
+      if (totalEl && recetaActual.totalEstimado) totalEl.textContent = `S/ ${recetaActual.totalEstimado.toFixed(2)}`;
+      if (breadcrumbActive) breadcrumbActive.textContent = recetaActual.nombre;
+    });
+
     function comprarIngredientesReceta() {
-      // Agregar los ingredientes al carrito
-      agregarAlCarrito(13, 1); // Carne de res
-      agregarAlCarrito(14, 1); // Papa amarilla
-      agregarAlCarrito(7, 1);  // Tomate
-      agregarAlCarrito(6, 1);  // Arroz
-      agregarAlCarrito(10, 1); // Aceite
+      const ingredientes = (recetaActual && recetaActual.ingredientes) ? recetaActual.ingredientes : null;
+      if (ingredientes && ingredientes.length > 0) {
+        ingredientes.forEach(ing => {
+          if (ing.productoId) agregarAlCarrito(ing.productoId, 1);
+        });
+      } else {
+        agregarAlCarrito(13, 1);
+        agregarAlCarrito(14, 1);
+        agregarAlCarrito(7, 1);
+        agregarAlCarrito(6, 1);
+        agregarAlCarrito(10, 1);
+      }
       mostrarToast("¡Ingredientes agregados al carrito!");
       setTimeout(() => {
         window.location.href = 'carrito.html';

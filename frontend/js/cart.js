@@ -149,8 +149,8 @@ function renderCarritoPage() {
 
   if (cart.length === 0) {
     container.innerHTML = `
-      <div class="p-5 text-center">
-        <i class="fa-solid fa-cart-shopping mb-3" style="font-size: 48px; color: var(--color-text-muted);"></i>
+      <div class="p-5 text-center" role="status">
+        <i class="fa-solid fa-cart-shopping mb-3" style="font-size: 48px; color: var(--color-text-muted);" aria-hidden="true"></i>
         <h3>Tu carrito está vacío</h3>
         <p class="text-muted">Parece que aún no has agregado productos a tu compra.</p>
         <a href="catalogo.html" class="btn btn-primary-custom mt-2">Explorar catálogo</a>
@@ -181,14 +181,14 @@ function renderCarritoPage() {
           <span class="carrito-col-precio">S/ ${item.precio.toFixed(2)}</span>
           <div class="carrito-col-cantidad">
             <div class="cantidad-control">
-              <button class="btn-qty" onclick="cambiarCantidad(${item.id}, -1)" aria-label="Disminuir">−</button>
-              <input type="number" value="${item.cantidad}" min="1" class="qty-input" aria-label="Cantidad" readonly>
-              <button class="btn-qty" onclick="cambiarCantidad(${item.id}, 1)" aria-label="Aumentar">+</button>
+              <button class="btn-qty" onclick="cambiarCantidad(${item.id}, -1)" aria-label="Disminuir cantidad de ${item.nombre}">−</button>
+              <input type="number" value="${item.cantidad}" min="1" class="qty-input" aria-label="Cantidad de ${item.nombre}" readonly>
+              <button class="btn-qty" onclick="cambiarCantidad(${item.id}, 1)" aria-label="Aumentar cantidad de ${item.nombre}">+</button>
             </div>
           </div>
           <span class="carrito-col-subtotal fw-bold">S/ ${itemSubtotal}</span>
           <button class="carrito-col-accion btn-eliminar" onclick="eliminarDelCarrito(${item.id})" aria-label="Eliminar ${item.nombre}">
-            <i class="fa-regular fa-trash-can"></i>
+            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
           </button>
         </div>
       `;
@@ -242,8 +242,8 @@ function mostrarToast(mensaje, tipo = "success") {
   }
 
   const icon = tipo === "danger"
-    ? '<i class="fa-solid fa-triangle-exclamation text-warning"></i>'
-    : '<i class="fa-solid fa-circle-check text-success"></i>';
+    ? '<i class="fa-solid fa-triangle-exclamation text-warning" aria-hidden="true"></i>'
+    : '<i class="fa-solid fa-circle-check text-success" aria-hidden="true"></i>';
 
   toast.innerHTML = `${icon} <span>${mensaje}</span>`;
   toast.classList.add('show');
@@ -260,3 +260,12 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCarritoPage();
   }
 });
+
+// Fallback accesible para imágenes externas que fallen al cargar
+document.addEventListener('error', (event) => {
+  const img = event.target;
+  if (img && img.tagName === 'IMG' && !img.dataset.fallbackApplied) {
+    img.dataset.fallbackApplied = 'true';
+    img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23eef5f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2323834B' font-family='Arial,sans-serif' font-size='14'%3EMinimarket Escobar%3C/text%3E%3C/svg%3E";
+  }
+}, true);

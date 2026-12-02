@@ -277,6 +277,19 @@
     savePreferences();
   });
   dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      const bounds = dialog.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      ) {
+        closeDialog();
+      }
+      return;
+    }
+
     const step = event.target.closest("[data-size-step]");
     if (step) {
       const currentIndex = fontScales.indexOf(preferences.fontScale);

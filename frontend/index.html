@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="css/accessibility.css">
 </head>
 <body>
+  <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
 
   <!-- ========== BARRA SUPERIOR (Top Bar) ========== -->
   <div class="top-bar">
     <div class="container-main d-flex justify-content-between align-items-center">
-      <span><i class="fa-solid fa-seedling me-1"></i> Tu minimarket de siempre, ahora más cerca.</span>
-      <span><i class="fa-regular fa-clock me-1"></i> Todos los días · 8:00 a 22:00</span>
+      <span><i class="fa-solid fa-seedling me-1" aria-hidden="true"></i> Tu minimarket de siempre, ahora más cerca.</span>
+      <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> Todos los días · 8:00 a 22:00</span>
     </div>
   </div>
 
@@ -33,7 +34,7 @@
     <div class="container-main d-flex align-items-center justify-content-between">
       <!-- Logo -->
       <a href="index.html" class="logo d-flex align-items-center text-decoration-none">
-        <i class="fa-solid fa-basket-shopping logo-icon"></i>
+        <i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i>
         <div class="logo-text">
           <span class="logo-mini">MINIMARKET</span>
           <span class="logo-name">ESCOBAR</span>
@@ -42,35 +43,35 @@
 
       <!-- Dirección -->
       <div class="header-location d-none d-md-flex align-items-center">
-        <i class="fa-solid fa-location-dot me-2"></i>
+        <i class="fa-solid fa-location-dot me-2" aria-hidden="true"></i>
         <div>
           <small class="d-block text-muted" style="font-size:11px;">¿Dónde entregamos?</small>
-          <span class="fw-semibold" style="font-size:14px;">Ingresa tu dirección <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></span>
+          <span class="fw-semibold" style="font-size:14px;">Ingresa tu dirección <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i></span>
         </div>
       </div>
 
       <!-- Buscador -->
       <div class="header-search d-none d-lg-flex">
         <input type="text" class="form-control" placeholder="¿Qué necesitas para hoy?" aria-label="Buscar productos">
-        <button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="btn btn-search" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       </div>
 
       <!-- Cuenta y Carrito -->
       <div class="header-actions d-flex align-items-center gap-3">
-        <a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none">
-          <i class="fa-regular fa-user me-2"></i>
+        <a href="login.html" class="header-account d-none d-md-flex align-items-center text-decoration-none" aria-label="Ir a mi cuenta">
+          <i class="fa-regular fa-user me-2" aria-hidden="true"></i>
           <div>
             <small class="d-block text-muted" style="font-size:11px;">Hola, bienvenido</small>
             <span class="fw-semibold" style="font-size:14px;">Mi cuenta</span>
           </div>
         </a>
         <div class="header-divider d-none d-md-block"></div>
-        <a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none">
+        <a href="carrito.html" class="header-cart d-flex align-items-center text-decoration-none" aria-label="Ir al carrito de compras">
           <div class="position-relative">
-            <i class="fa-solid fa-cart-shopping"></i>
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             <span class="cart-badge" id="cartBadge">0</span>
           </div>
-          <div class="ms-2 d-none d-md-block">
+          <div class="ms-2 d-none d-md-block" aria-live="polite" aria-atomic="true">
             <small class="d-block text-muted" style="font-size:11px;">Mi carrito (<span id="cartCount">0</span>)</small>
             <span class="fw-bold" style="font-size:14px;">S/ <span id="cartTotal">0</span></span>
           </div>
@@ -80,7 +81,7 @@
   </header>
 
   <!-- ========== NAVBAR ========== -->
-  <nav class="navbar-main">
+  <nav class="navbar-main" aria-label="Menú principal de navegación">
     <div class="container-main d-flex align-items-center justify-content-between">
       <ul class="nav-links d-flex align-items-center gap-4 mb-0 list-unstyled">
         <li><a href="index.html" class="nav-link active">Inicio</a></li>
@@ -88,30 +89,30 @@
         <li><a href="mis-listas.html" class="nav-link">Mis listas</a></li>
         <li>
           <a href="categorias.html" class="nav-link">
-            <i class="fa-solid fa-grid-2 me-1"></i> Categorías <i class="fa-solid fa-chevron-down ms-1" style="font-size:10px;"></i>
+            <i class="fa-solid fa-grid-2 me-1" aria-hidden="true"></i> Categorías <i class="fa-solid fa-chevron-down ms-1" style="font-size:10px;" aria-hidden="true"></i>
           </a>
         </li>
         <li>
           <a href="ofertas.html" class="nav-link nav-ofertas">
-            <i class="fa-solid fa-tag me-1"></i> Ofertas
+            <i class="fa-solid fa-tag me-1" aria-hidden="true"></i> Ofertas
           </a>
         </li>
       </ul>
       <a href="#" class="nav-help d-none d-md-flex align-items-center text-decoration-none">
-        <i class="fa-regular fa-circle-question me-1"></i> ¿Necesitas ayuda?
+        <i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i> ¿Necesitas ayuda?
       </a>
     </div>
   </nav>
 
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     
     <section class="section-categorias-rapidas">
       <div class="container-main">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h2 class="section-title">Todo lo que necesitas, a un clic</h2>
-          <a href="categorias.html" class="link-ver-todo">Ver todas las categorías <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          <a href="categorias.html" class="link-ver-todo">Ver todas las categorías <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
         <div class="row g-3">
           <div class="col-6 col-md-3">
@@ -119,7 +120,7 @@
               <div class="card-cat-info">
                 <h3>Frutas y verduras</h3>
                 <p>Frescura cada día</p>
-                <i class="fa-solid fa-arrow-right"></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </div>
               <div class="card-cat-img">
                 <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=200&h=120&fit=crop" alt="Frutas y verduras">
@@ -131,7 +132,7 @@
               <div class="card-cat-info">
                 <h3>Lácteos</h3>
                 <p>Para tu desayuno</p>
-                <i class="fa-solid fa-arrow-right"></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </div>
               <div class="card-cat-img">
                 <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=200&h=120&fit=crop" alt="Lácteos">
@@ -143,7 +144,7 @@
               <div class="card-cat-info">
                 <h3>Despensa</h3>
                 <p>Tus infaltables</p>
-                <i class="fa-solid fa-arrow-right"></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </div>
               <div class="card-cat-img">
                 <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=200&h=120&fit=crop" alt="Despensa">
@@ -155,7 +156,7 @@
               <div class="card-cat-info">
                 <h3>Bebidas</h3>
                 <p>Refresca tu día</p>
-                <i class="fa-solid fa-arrow-right"></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </div>
               <div class="card-cat-img">
                 <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=200&h=120&fit=crop" alt="Bebidas">
@@ -171,19 +172,19 @@
       <div class="container-main">
         <div class="hero-recetas">
           <div class="hero-recetas-content">
-            <span class="hero-recetas-tag"><i class="fa-solid fa-utensils me-1"></i> IDEAS FRESCAS PARA TU MESA</span>
+            <span class="hero-recetas-tag"><i class="fa-solid fa-utensils me-1" aria-hidden="true"></i> IDEAS FRESCAS PARA TU MESA</span>
             <h1>Hoy se cocina rico.<br>Y se compra fácil.</h1>
             <p>Descubre recetas sencillas y encuentra todos los ingredientes en un solo lugar.</p>
-            <a href="recetas.html" class="btn btn-outline-light btn-recetas">Inspírate con nuestras recetas <i class="fa-solid fa-arrow-right ms-2"></i></a>
+            <a href="recetas.html" class="btn btn-outline-light btn-recetas">Inspírate con nuestras recetas <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
           </div>
           <div class="hero-recetas-card d-none d-md-block">
             <div class="receta-mini-card">
               <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop" alt="Ensalada fresca de quinoa">
               <div class="receta-mini-info">
                 <h4>Ensalada fresca de quinoa</h4>
-                <p><i class="fa-regular fa-clock me-1"></i> 20 min · Fácil · 2 porciones</p>
+                <p><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 min · Fácil · 2 porciones</p>
               </div>
-              <a href="receta-detalle.html" class="receta-mini-link" aria-label="Ver receta"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="receta-detalle.html" class="receta-mini-link" aria-label="Ver receta"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -196,27 +197,27 @@
         <div class="favoritos-banner">
           <div class="favoritos-info">
             <div class="favoritos-icon">
-              <i class="fa-solid fa-clipboard-list"></i>
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
             </div>
             <div>
               <h2>Tus favoritos, siempre a mano.</h2>
               <p>Guarda tus listas y repite tu compra de cada semana.<br>Menos tiempo comprando, más tiempo para ti.</p>
-              <span class="text-success"><i class="fa-solid fa-check me-1"></i> Organiza, guarda y vuelve a comprar</span>
+              <span class="text-success"><i class="fa-solid fa-check me-1" aria-hidden="true"></i> Organiza, guarda y vuelve a comprar</span>
             </div>
           </div>
           <div class="favoritos-card d-none d-lg-block">
             <div class="lista-mini-card">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <strong>Mi compra semanal</strong>
-                <i class="fa-regular fa-heart"></i>
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
               </div>
-              <p class="mb-1"><i class="fa-solid fa-check text-success me-1"></i> Frutas y verduras</p>
-              <p class="mb-1"><i class="fa-solid fa-check text-success me-1"></i> Leche y huevos</p>
-              <p class="mb-0"><i class="fa-solid fa-check text-success me-1"></i> Lo básico de la despensa</p>
+              <p class="mb-1"><i class="fa-solid fa-check text-success me-1" aria-hidden="true"></i> Frutas y verduras</p>
+              <p class="mb-1"><i class="fa-solid fa-check text-success me-1" aria-hidden="true"></i> Leche y huevos</p>
+              <p class="mb-0"><i class="fa-solid fa-check text-success me-1" aria-hidden="true"></i> Lo básico de la despensa</p>
             </div>
           </div>
           <div class="favoritos-cta d-none d-md-flex flex-column align-items-center">
-            <a href="mis-listas.html" class="btn btn-primary-custom">Crear mi lista <i class="fa-solid fa-plus ms-1"></i></a>
+            <a href="mis-listas.html" class="btn btn-primary-custom">Crear mi lista <i class="fa-solid fa-plus ms-1" aria-hidden="true"></i></a>
             <small class="text-muted mt-2">Tu próxima compra, más simple.</small>
           </div>
         </div>
@@ -231,23 +232,23 @@
             <h2 class="section-title">Los favoritos de tu día a día</h2>
             <p class="section-subtitle">Productos que te encantan, a precios que convienen.</p>
           </div>
-          <a href="catalogo.html" class="link-ver-todo">Ver todos los productos <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          <a href="catalogo.html" class="link-ver-todo">Ver todos los productos <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
 
         <!-- Tabs -->
-        <div class="product-tabs mb-4">
-          <button class="tab-btn active">Más populares</button>
-          <button class="tab-btn"><i class="fa-solid fa-tag me-1"></i> Ofertas de la semana</button>
+        <div class="product-tabs mb-4" role="tablist" aria-label="Filtrar productos destacados">
+          <button class="tab-btn active" role="tab" aria-selected="true">Más populares</button>
+          <button class="tab-btn" role="tab" aria-selected="false"><i class="fa-solid fa-tag me-1" aria-hidden="true"></i> Ofertas de la semana</button>
         </div>
 
         <!-- Grid de productos -->
-        <div class="row g-3" id="productosDestacados">
+        <div class="row g-3" id="productosDestacados" aria-live="polite" aria-label="Productos destacados">
           <!-- Producto 1 -->
           <div class="col-6 col-md-4 col-lg">
             <div class="card-producto">
               <div class="card-producto-img">
                 <span class="badge-descuento">-20%</span>
-                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                 <img src="https://images.unsplash.com/photo-1560155016-bd4879ae8f21?w=200&h=200&fit=crop" alt="Palta Hass">
               </div>
               <div class="card-producto-body">
@@ -259,7 +260,7 @@
                   <span class="precio-anterior">S/12.50</span>
                 </div>
                 <button class="btn btn-agregar" onclick="agregarAlCarrito(1)">
-                  <i class="fa-solid fa-plus me-1"></i> Agregar al carrito
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar al carrito
                 </button>
               </div>
             </div>
@@ -269,7 +270,7 @@
           <div class="col-6 col-md-4 col-lg">
             <div class="card-producto">
               <div class="card-producto-img">
-                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                 <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=200&h=200&fit=crop" alt="Leche entera">
               </div>
               <div class="card-producto-body">
@@ -280,7 +281,7 @@
                   <span class="precio-actual">S/ 8.50</span>
                 </div>
                 <button class="btn btn-agregar" onclick="agregarAlCarrito(2)">
-                  <i class="fa-solid fa-plus me-1"></i> Agregar al carrito
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar al carrito
                 </button>
               </div>
             </div>
@@ -291,7 +292,7 @@
             <div class="card-producto">
               <div class="card-producto-img">
                 <span class="badge-descuento">-11%</span>
-                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                 <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=200&h=200&fit=crop" alt="Huevos de campo">
               </div>
               <div class="card-producto-body">
@@ -303,7 +304,7 @@
                   <span class="precio-anterior">S/13</span>
                 </div>
                 <button class="btn btn-agregar" onclick="agregarAlCarrito(3)">
-                  <i class="fa-solid fa-plus me-1"></i> Agregar al carrito
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar al carrito
                 </button>
               </div>
             </div>
@@ -314,7 +315,7 @@
             <div class="card-producto">
               <div class="card-producto-img">
                 <span class="badge-descuento">-23%</span>
-                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                 <img src="https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=200&h=200&fit=crop" alt="Pasta espirales">
               </div>
               <div class="card-producto-body">
@@ -326,7 +327,7 @@
                   <span class="precio-anterior">S/5.80</span>
                 </div>
                 <button class="btn btn-agregar" onclick="agregarAlCarrito(4)">
-                  <i class="fa-solid fa-plus me-1"></i> Agregar al carrito
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar al carrito
                 </button>
               </div>
             </div>
@@ -336,7 +337,7 @@
           <div class="col-6 col-md-4 col-lg">
             <div class="card-producto">
               <div class="card-producto-img">
-                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn-favorito" aria-label="Agregar a favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                 <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=200&h=200&fit=crop" alt="Jugo de naranja">
               </div>
               <div class="card-producto-body">
@@ -347,7 +348,7 @@
                   <span class="precio-actual">S/ 6.00</span>
                 </div>
                 <button class="btn btn-agregar" onclick="agregarAlCarrito(5)">
-                  <i class="fa-solid fa-plus me-1"></i> Agregar al carrito
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Agregar al carrito
                 </button>
               </div>
             </div>
@@ -364,21 +365,21 @@
         <div class="row g-4 text-center">
           <div class="col-md-4">
             <div class="beneficio-item">
-              <i class="fa-solid fa-truck-fast beneficio-icon"></i>
+              <i class="fa-solid fa-truck-fast beneficio-icon" aria-hidden="true"></i>
               <h3>De nuestra tienda a tu puerta</h3>
               <p>Elige tu dirección y revisa la cobertura.</p>
             </div>
           </div>
           <div class="col-md-4">
             <div class="beneficio-item">
-              <i class="fa-solid fa-leaf beneficio-icon"></i>
+              <i class="fa-solid fa-leaf beneficio-icon" aria-hidden="true"></i>
               <h3>Frescura que se nota</h3>
               <p>Seleccionamos cada producto para ti.</p>
             </div>
           </div>
           <div class="col-md-4">
             <div class="beneficio-item">
-              <i class="fa-solid fa-shield-check beneficio-icon"></i>
+              <i class="fa-solid fa-shield-check beneficio-icon" aria-hidden="true"></i>
               <h3>Compra con tranquilidad</h3>
               <p>Tus datos y pagos siempre protegidos.</p>
             </div>
@@ -395,7 +396,7 @@
         <!-- Columna Logo -->
         <div class="col-md-3">
           <div class="footer-logo d-flex align-items-center mb-3">
-            <i class="fa-solid fa-basket-shopping logo-icon"></i>
+            <i class="fa-solid fa-basket-shopping logo-icon" aria-hidden="true"></i>
             <div class="logo-text">
               <span class="logo-mini">MINIMARKET</span>
               <span class="logo-name">ESCOBAR</span>
@@ -403,8 +404,8 @@
           </div>
           <p class="footer-desc">Lo que necesitas, cerca de ti. Calidad, frescura y la atención de tu minimarket de confianza.</p>
           <div class="footer-social">
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
           </div>
         </div>
       
@@ -425,22 +426,21 @@
             <li><a href="#">Preguntas frecuentes</a></li>
             <li><a href="#">Cambios y devoluciones</a></li>
             <li><a href="#">Términos y condiciones</a></li>
-            <li><a href="admin/dashboard.html" class="text-success fw-semibold"><i class="fa-solid fa-user-shield me-1"></i> Portal Trabajadores / Admin</a></li>
           </ul>
         </div>
         <!-- Columna Contacto -->
         <div class="col-md-3">
           <h4>Estamos para ayudarte</h4>
-          <p><i class="fa-regular fa-envelope me-2"></i> hola@minimarketescobar.cl</p>
+          <p><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i> hola@minimarketescobar.cl</p>
           <p>Lunes a domingo<br>8:00 a 22:00 h</p>
-          <a href="#" class="footer-chat"><i class="fa-regular fa-comment me-1"></i> Conversemos</a>
+          <a href="#" class="footer-chat"><i class="fa-regular fa-comment me-1" aria-hidden="true"></i> Conversemos</a>
         </div>
       </div>
       <hr class="footer-divider">
       <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap">
         <span>© 2026 Minimarket Escobar. Todos los derechos reservados.</span>
         <div class="footer-payment">
-          <i class="fa-solid fa-lock me-1"></i> Pago seguro
+          <i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Pago seguro
           <span class="ms-2 fw-bold">VISA</span>
           <span class="ms-1 fw-bold">Mastercard</span>
         </div>
